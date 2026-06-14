@@ -103,6 +103,12 @@ To add more markets or modify anchor details:
 - CSS3 (Grid, Flexbox, Gradients)
 - JavaScript (ES6+)
 
+## Live Demo
+
+The site is deployed via GitHub Pages:
+
+https://sanamshubham.github.io/anchor
+
 ## License
 
 MIT
