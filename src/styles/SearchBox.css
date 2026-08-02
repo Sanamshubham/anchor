@@ -2,9 +2,14 @@
   margin-bottom: 1.5rem;
 }
 
+.search-input-container {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
 .search-input {
   width: 100%;
-  padding: 0.75rem;
+  padding: 0.75rem 2.5rem 0.75rem 0.75rem;
   border: 2px solid #667eea;
   border-radius: 8px;
   font-size: 1rem;
@@ -15,6 +20,23 @@
   outline: none;
   border-color: #764ba2;
   box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.clear-button {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #667eea;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0;
+}
+
+.clear-button:hover {
+  color: #764ba2;
 }
 
 .markets-list {
@@ -32,6 +54,60 @@
 
 .markets-list ul {
   list-style: none;
+}
+
+.market-select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid #667eea;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: white;
+  color: #333;
+  transition: all 0.3s ease;
+}
+
+.market-select:focus {
+  outline: none;
+  border-color: #764ba2;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.guideline-card {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: 1px solid #764ba2;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+  width: 100%;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: white;
+}
+
+.guideline-card:hover {
+  border-color: #764ba2;
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #5a6fd8 0%, #6b3fa5 100%);
+}
+
+.guideline-card.active {
+  border-color: #4c2c6d;
+  box-shadow: 0 4px 12px rgba(118, 75, 162, 0.22);
+}
+
+.guideline-card h3 {
+  margin: 0 0 0.5rem;
+  color: white;
+  font-size: 1rem;
+}
+
+.guideline-card p {
+  margin: 0 0 0.4rem;
+  color: #5a5a7d;
+  font-size: 0.95rem;
 }
 
 .market-item {

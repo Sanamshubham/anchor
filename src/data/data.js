@@ -1,4 +1,6 @@
-export const anchorData = {
+import { importedMarketData } from './importedMarketData';
+
+const baseAnchorData = {
   "Alabama": {
     emoji: "🏛️",
     image: "se21-thirupathi.jpg",
@@ -252,10 +254,10 @@ export const anchorData = {
     ]
   },
 
-  "Carolina": {
+  "California": {
     emoji: "🌴",
-    image: "carolina.jpg",
-    description: "Carolina region",
+    image: "california.jpg",
+    description: "California region",
     details: [
       {
         title: "Road Clearance",
@@ -312,3 +314,23 @@ export const anchorData = {
     ]
   }
 };
+
+export const anchorData = Object.fromEntries(
+  Object.keys({
+    ...baseAnchorData,
+    ...importedMarketData
+  }).map((marketName) => {
+    const base = baseAnchorData[marketName] || {};
+    const imported = importedMarketData[marketName] || {};
+
+    return [marketName, {
+      emoji: imported.emoji || base.emoji,
+      image: imported.image || base.image,
+      description: imported.description || base.description,
+      details: [
+        ...(base.details || []),
+        ...(imported.details || [])
+      ]
+    }];
+  })
+);

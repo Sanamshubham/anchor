@@ -4,6 +4,7 @@
   "description": "React website for anchor details by market",
   "private": true,
   "dependencies": {
+    "pdf-parse": "^1.1.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-scripts": "5.0.1"
@@ -12,7 +13,8 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "import:pdf": "node scripts/import-market-data.js"
   },
   "eslintConfig": {
     "extends": [

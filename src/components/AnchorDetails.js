@@ -11,15 +11,40 @@ function AnchorDetails({ market, data }) {
       sizing: [],
       anchor: [],
       downguy: [],
+      guideline: [],
       other: []
     };
 
+    const inferType = (detail) => {
+      if (detail.type) {
+        return detail.type;
+      }
+
+      const text = `${detail.title || ''} ${detail.code || ''} ${detail.description || ''}`.toLowerCase();
+
+      if (text.includes('anchor')) {
+        return 'anchor';
+      }
+
+      if (text.includes('down guy') || text.includes('downguy')) {
+        return 'downguy';
+      }
+
+      if (text.includes('guy size')) {
+        return 'sizing';
+      }
+
+      return 'guideline';
+    };
+
     details.forEach(detail => {
-      if (detail.type === 'anchor') {
+      const type = inferType(detail);
+
+      if (type === 'anchor') {
         groups.anchor.push(detail);
-      } else if (detail.type === 'downguy') {
+      } else if (type === 'downguy') {
         groups.downguy.push(detail);
-      } else if (detail.description && detail.description.includes('Guy size')) {
+      } else if (type === 'sizing') {
         groups.sizing.push(detail);
       } else {
         groups.other.push(detail);
@@ -87,6 +112,25 @@ function AnchorDetails({ market, data }) {
                   <div className="detail-content">
                     <h4>{detail.title}</h4>
                     <p className="detail-code">{detail.code}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Market Guidelines */}
+        {groups.guideline.length > 0 && (
+          <section className="detail-section">
+            <h3>📋 Market Guidelines</h3>
+            <div className="detail-cards">
+              {groups.guideline.map((detail, idx) => (
+                <div key={idx} className="detail-card other-card">
+                  <div className="detail-icon">{detail.icon}</div>
+                  <div className="detail-content">
+                    <h4>{detail.title}</h4>
+                    <p className="detail-code">{detail.code}</p>
+                    <p className="detail-description">{detail.description}</p>
                   </div>
                 </div>
               ))}
